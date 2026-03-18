@@ -1,0 +1,285 @@
+{
+  "info": {
+    "name": "SENG365 Travel Blog API",
+    "description": "Postman collection for SENG365 Travel Blog API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "baseUrl", "value": "http://localhost:4941/api/v1"},
+    {"key": "token", "value": ""},
+    {"key": "userId", "value": ""},
+    {"key": "blogId", "value": ""},
+    {"key": "commentId", "value": ""}
+  ],
+  "item": [
+    {
+      "name": "Backdoor",
+      "item": [
+        {
+          "name": "Reset DB",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {"raw": "{{baseUrl}}/reset", "host": ["{{baseUrl}}"], "path": ["reset"]}
+          }
+        },
+        {
+          "name": "Resample",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {"raw": "{{baseUrl}}/resample", "host": ["{{baseUrl}}"], "path": ["resample"]}
+          }
+        },
+        {
+          "name": "Reload",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {"raw": "{{baseUrl}}/reload", "host": ["{{baseUrl}}"], "path": ["reload"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Jane\",\n  \"lastName\": \"Doe\",\n  \"email\": \"jane@example.com\",\n  \"password\": \"password\"\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/users/register", "host": ["{{baseUrl}}"], "path": ["users", "register"]}
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  const json = pm.response.json();",
+                  "  if (json && json.userId) {",
+                  "    pm.collectionVariables.set('userId', json.userId);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"jane@example.com\",\n  \"password\": \"password\"\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/users/login", "host": ["{{baseUrl}}"], "path": ["users", "login"]}
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const json = pm.response.json();",
+                  "  if (json && json.token) {",
+                  "    pm.collectionVariables.set('token', json.token);",
+                  "    pm.collectionVariables.set('userId', json.userId);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get User",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "X-Authorization", "value": "{{token}}"}],
+            "url": {"raw": "{{baseUrl}}/users/{{userId}}", "host": ["{{baseUrl}}"], "path": ["users", "{{userId}}"]}
+          }
+        },
+        {
+          "name": "Update User",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "X-Authorization", "value": "{{token}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Janet\"\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/users/{{userId}}", "host": ["{{baseUrl}}"], "path": ["users", "{{userId}}"]}
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "X-Authorization", "value": "{{token}}"}],
+            "url": {"raw": "{{baseUrl}}/users/logout", "host": ["{{baseUrl}}"], "path": ["users", "logout"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Blogs",
+      "item": [
+        {
+          "name": "Get Categories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {"raw": "{{baseUrl}}/blogs/categories", "host": ["{{baseUrl}}"], "path": ["blogs", "categories"]}
+          }
+        },
+        {
+          "name": "Get Cities",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {"raw": "{{baseUrl}}/blogs/cities", "host": ["{{baseUrl}}"], "path": ["blogs", "cities"]}
+          }
+        },
+        {
+          "name": "Create Blog",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "X-Authorization", "value": "{{token}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"My Trip\",\n  \"description\": \"Great trip\",\n  \"cityId\": 1,\n  \"categoryIds\": [1]\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/blogs", "host": ["{{baseUrl}}"], "path": ["blogs"]}
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  const json = pm.response.json();",
+                  "  if (json && json.blogId) {",
+                  "    pm.collectionVariables.set('blogId', json.blogId);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Blogs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {"raw": "{{baseUrl}}/blogs", "host": ["{{baseUrl}}"], "path": ["blogs"]}
+          }
+        },
+        {
+          "name": "Get Blog",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {"raw": "{{baseUrl}}/blogs/{{blogId}}", "host": ["{{baseUrl}}"], "path": ["blogs", "{{blogId}}"]}
+          }
+        },
+        {
+          "name": "Update Blog",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "X-Authorization", "value": "{{token}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"My Trip Updated\"\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/blogs/{{blogId}}", "host": ["{{baseUrl}}"], "path": ["blogs", "{{blogId}}"]}
+          }
+        },
+        {
+          "name": "Delete Blog",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "X-Authorization", "value": "{{token}}"}],
+            "url": {"raw": "{{baseUrl}}/blogs/{{blogId}}", "host": ["{{baseUrl}}"], "path": ["blogs", "{{blogId}}"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Interactions",
+      "item": [
+        {
+          "name": "Get Reactions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {"raw": "{{baseUrl}}/blogs/{{blogId}}/react", "host": ["{{baseUrl}}"], "path": ["blogs", "{{blogId}}", "react"]}
+          }
+        },
+        {
+          "name": "React to Blog",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "X-Authorization", "value": "{{token}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reaction\": \"REACTION_1\"\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/blogs/{{blogId}}/react", "host": ["{{baseUrl}}"], "path": ["blogs", "{{blogId}}", "react"]}
+          }
+        },
+        {
+          "name": "Delete Reaction",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "X-Authorization", "value": "{{token}}"}],
+            "url": {"raw": "{{baseUrl}}/blogs/{{blogId}}/react", "host": ["{{baseUrl}}"], "path": ["blogs", "{{blogId}}", "react"]}
+          }
+        },
+        {
+          "name": "Get Comments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {"raw": "{{baseUrl}}/blogs/{{blogId}}/comments", "host": ["{{baseUrl}}"], "path": ["blogs", "{{blogId}}", "comments"]}
+          }
+        },
+        {
+          "name": "Add Comment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "X-Authorization", "value": "{{token}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"comment\": \"Nice trip!\"\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/blogs/{{blogId}}/comments", "host": ["{{baseUrl}}"], "path": ["blogs", "{{blogId}}", "comments"]}
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,295 @@
+{
+  "user_register": {
+    "type": "object",
+    "properties": {
+      "firstName": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^.*\\S+.*$"
+      },
+      "lastName": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^.*\\S+.*$"
+      },
+      "email": {
+        "type": "string",
+        "format": "email",
+        "minLength": 1,
+        "maxLength": 256
+      },
+      "password": {
+        "type": "string",
+        "format": "password",
+        "minLength": 6,
+        "maxLength": 64
+      }
+    },
+    "required": [
+      "firstName",
+      "lastName",
+      "email",
+      "password"
+    ],
+    "additionalProperties": false
+  },
+  "user_login": {
+    "type": "object",
+    "properties": {
+      "email": {
+        "type": "string",
+        "format": "email",
+        "minLength": 1,
+        "maxLength": 256
+      },
+      "password": {
+        "type": "string",
+        "format": "password",
+        "minLength": 6,
+        "maxLength": 64
+      }
+    },
+    "required": [
+      "email",
+      "password"
+    ],
+    "additionalProperties": false
+  },
+  "user_edit": {
+    "type": "object",
+    "properties": {
+      "firstName": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^.*\\S+.*$"
+      },
+      "lastName": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^.*\\S+.*$"
+      },
+      "email": {
+        "type": "string",
+        "format": "email",
+        "minLength": 1,
+        "maxLength": 256
+      },
+      "password": {
+        "type": "string",
+        "format": "password",
+        "minLength": 6,
+        "maxLength": 64
+      },
+      "currentPassword": {
+        "type": "string",
+        "format": "password",
+        "minLength": 6,
+        "maxLength": 64
+      }
+    },
+    "additionalProperties": false
+  },
+  "blog_search": {
+    "type": "object",
+    "properties": {
+      "startIndex": {
+        "type": "string",
+        "format": "integer",
+        "pattern": "^.*\\S+.*$"
+      },
+      "count": {
+        "type": "string",
+        "format": "integer",
+        "pattern": "^.*\\S+.*$"
+      },
+      "q": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^.*\\S+.*$"
+      },
+      "categoryIds": {
+        "anyOf": [
+          {
+            "type": "string",
+            "format": "integer"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "integer"
+            }
+          }
+        ]
+      },
+      "cityIds": {
+        "anyOf": [
+          {
+            "type": "string",
+            "format": "integer"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "integer"
+            }
+          }
+        ]
+      },
+      "numReactions": {
+        "type": "string",
+        "format": "integer",
+        "pattern": "^.*\\S+.*$"
+      },
+      "creatorId": {
+        "type": "string",
+        "format": "integer",
+        "pattern": "^.*\\S+.*$"
+      },
+      "sortBy": {
+        "type": "string",
+        "enum": [
+          "ALPHABETICAL_ASC",
+          "ALPHABETICAL_DESC",
+          "REACTIONS_ASC",
+          "REACTIONS_DESC",
+          "CREATED_ASC",
+          "CREATED_DESC"
+        ]
+      },
+      "interactedByMe": {
+        "type": "string",
+        "format": "boolean",
+        "pattern": "^.*\\S+.*$"
+      }
+    },
+    "additionalProperties": false
+  },
+  "blog_post": {
+    "type": "object",
+    "properties": {
+      "title": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^.*\\S+.*$"
+      },
+      "description": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1024,
+        "pattern": "^.*\\S+.*$"
+      },
+      "series": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "nullable": true,
+        "pattern": "^.*\\S+.*$"
+      },
+      "cityId": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "categoryIds": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "title",
+      "description",
+      "cityId",
+      "categoryIds"
+    ],
+    "additionalProperties": false
+  },
+  "blog_patch": {
+    "type": "object",
+    "properties": {
+      "title": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^.*\\S+.*$"
+      },
+      "description": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1024,
+        "pattern": "^.*\\S+.*$"
+      },
+      "cityId": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "categoryIds": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "uniqueItems": true
+      },
+      "series": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "nullable": true,
+        "pattern": "^.*\\S+.*$"
+      }
+    },
+    "additionalProperties": false
+  },
+  "blog_comment_post": {
+    "type": "object",
+    "properties": {
+      "comment": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512,
+        "pattern": "^.*\\S+.*$"
+      },
+      "parentId": {
+        "type": "integer",
+        "minimum": 0,
+        "nullable": true
+      }
+    },
+    "required": [
+      "comment"
+    ],
+    "additionalProperties": false
+  },
+  "blog_react": {
+    "type": "object",
+    "properties": {
+      "reaction": {
+        "type": "string",
+        "enum": [
+          "REACTION_1",
+          "REACTION_2",
+          "REACTION_3",
+          "REACTION_4",
+          "REACTION_5"
+        ]
+      }
+    },
+    "required": [
+      "reaction"
+    ],
+    "additionalProperties": false
+  }
+}
